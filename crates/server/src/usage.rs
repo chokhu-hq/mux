@@ -127,7 +127,7 @@ pub fn claude_usage(answer: &Value) -> Option<Vec<UsageWindow>> {
 fn spend(limits: &Value) -> Option<f32> {
     let share = |used: &Value, limit: &Value| {
         let (used, limit) = (used.as_f64()?, limit.as_f64()?);
-        (used >= 0.0 && limit > 0.0).then(|| (used / limit) as f32)
+        (used >= 0.0 && limit > 0.0).then_some((used / limit) as f32)
     };
     let spend = &limits["spend"];
     if spend["enabled"] == true {

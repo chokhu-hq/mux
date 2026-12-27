@@ -247,7 +247,7 @@ fn limit_name(window: &UsageWindow) -> (char, String) {
 fn pace(window: &UsageWindow) -> Option<f32> {
     let length = window.minutes * 60;
     let left = window.resets_at.checked_sub(mux_core::now_secs())?;
-    (length > 0 && left <= length).then(|| 1.0 - left as f32 / length as f32)
+    (length > 0 && left <= length).then_some(1.0 - left as f32 / length as f32)
 }
 
 fn pace_tick(ui: &Ui, track: Rect, window: &UsageWindow) {

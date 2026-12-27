@@ -106,7 +106,7 @@ fn card(ui: &mut egui::Ui, add: impl FnOnce(&mut egui::Ui)) {
 // cache reads are cheap and the share of input served from cache is the number worth watching
 fn hit_rate(t: &TokenTotals) -> Option<f32> {
     let input = t.input + t.cached + t.cache_write;
-    (input > 0).then(|| t.cached as f32 / input as f32)
+    (input > 0).then_some(t.cached as f32 / input as f32)
 }
 
 fn tiles(ui: &mut egui::Ui, t: &TokenTotals) {
